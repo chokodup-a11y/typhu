@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Cờ Tỷ Phú Việt Nam · Hành Trình Đất Việt</title>
+<style>
+:root{
+  --felt:#1d6a50;--felt-dark:#124936;--paper:#f5e9c9;--paper2:#fff8e6;--ink:#2c281e;
+  --wood:#714326;--wood2:#a86f3e;--gold:#e7b95e;--red:#c9473e;--green:#247b5b;
+  --shadow:0 14px 34px rgba(24,24,16,.22);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#163e31;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body{background:radial-gradient(ellipse at 50% 38%,#287457 0,#164c39 70%,#0f3529 100%);padding:16px}
+button{font:inherit;cursor:pointer}
+#app{max-width:1440px;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 14px;color:#fff7df}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(145deg,#f5d98a,#d99c44);display:grid;place-items:center;font-size:25px;box-shadow:inset 0 2px 0 #fff8d7,0 5px 15px #092a1c66}
+.brand h1{font-size:clamp(18px,2.5vw,27px);letter-spacing:.03em;margin:0;font-family:Georgia,serif}.brand p{margin:3px 0 0;font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:#cce4d4}
+.top-stats{display:flex;gap:8px;align-items:center}.stat-pill{border:1px solid #ffffff3a;background:#0c3027a8;border-radius:10px;padding:8px 12px;min-width:105px}.stat-pill small{display:block;color:#c2ddce;font-size:9px;letter-spacing:.12em;text-transform:uppercase}.stat-pill b{display:block;font-size:15px;margin-top:2px;color:#fff2c8;font-variant-numeric:tabular-nums}
+.main{display:grid;grid-template-columns:minmax(540px,1fr) 310px;gap:16px;align-items:start}
+.board-shell{background:linear-gradient(145deg,#bd8951,#704326 24%,#a86c3d 70%,#653b22);padding:13px;border-radius:13px;border:2px solid #d5a36a;box-shadow:0 16px 36px #071f19a8,inset 0 2px 2px #f4d29c;}
+.board{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(11,minmax(0,1fr));grid-template-rows:repeat(11,minmax(0,1fr));gap:2px;padding:3px;background:#b88b56;border:3px solid #e4c18a;box-shadow:inset 0 0 0 2px #754a2d;position:relative;overflow:hidden}
+.center-board{grid-column:2/11;grid-row:2/11;background:#f4e8c8;border:1px solid #c9b48a;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(10px,2vw,28px);text-align:center;background-image:radial-gradient(#bc9d6b18 1px,transparent 1px);background-size:12px 12px}
+.center-board:before,.center-board:after{content:"❧";position:absolute;color:#b98e5e65;font-size:clamp(35px,6vw,80px)}.center-board:before{top:4%;left:5%;transform:rotate(-28deg)}.center-board:after{bottom:3%;right:5%;transform:rotate(150deg)}
+.center-kicker{font-size:clamp(8px,1vw,12px);letter-spacing:.28em;color:#98673e;font-weight:900;text-transform:uppercase;margin-bottom:6px}
+.center-title{font-family:Georgia,serif;font-size:clamp(21px,4vw,52px);line-height:.96;color:#23644c;margin:0;text-shadow:1px 1px #fdf4dc}.center-title span{color:#b34a37}
+.center-sub{font-size:clamp(7px,.9vw,11px);letter-spacing:.18em;color:#7c6a4b;margin-top:9px;text-transform:uppercase}
+.center-art{width:min(70%,420px);height:auto;max-height:40%;margin:8px 0 2px;filter:drop-shadow(0 5px 2px #71583a24)}
+.center-ribbon{background:#276b51;color:#fff4d3;padding:6px 15px;margin-top:8px;font-size:clamp(8px,1vw,12px);letter-spacing:.15em;font-weight:900;box-shadow:3px 3px 0 #b78955}
+.center-turn{margin-top:10px;color:#775938;font-size:clamp(8px,.9vw,11px);max-width:85%;line-height:1.4}
+.tile{position:relative;min-width:0;min-height:0;overflow:hidden;background:#fff8e8;border:1px solid #8b714d;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:center;padding:2px;color:#2b291f;box-shadow:inset 0 0 0 1px #ffffffa8}
+.tile[data-side="top"] .tile-inner{transform:rotate(180deg)}.tile[data-side="left"] .tile-inner{transform:rotate(90deg)}.tile[data-side="right"] .tile-inner{transform:rotate(-90deg)}
+.tile-inner{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:0;position:relative;padding:1px 2px}
+.tile-band{height:15%;min-height:4px;width:100%;flex-shrink:0;background:var(--band,#ddd);border-bottom:1px solid #59462d55}
+.tile-icon{font-size:clamp(9px,1.5vw,19px);line-height:1.05;margin:3px 0 1px;flex-shrink:0}
+.tile-name{font-size:clamp(5px,.77vw,10px);line-height:1.12;font-weight:850;text-transform:uppercase;max-width:100%;overflow-wrap:anywhere;letter-spacing:-.02em}
+.tile-price{font-size:clamp(5px,.68vw,9px);font-weight:750;color:#85613a;margin-top:auto;padding-top:2px;white-space:nowrap}
+.tile[data-type="start"],.tile[data-type="corner"]{background:#f8eccb}.tile[data-type="start"] .tile-icon,.tile[data-type="corner"] .tile-icon{font-size:clamp(12px,2vw,24px)}
+.tile[data-type="chance"]{background:#f5dfd4}.tile[data-type="community"]{background:#e3efdd}.tile[data-type="tax"]{background:#f6e2dc}.tile[data-type="station"]{background:#eee5d4}.tile[data-type="utility"]{background:#e0edf0}
+.tile.selected{outline:3px solid #e3a52c;outline-offset:-3px;z-index:2;box-shadow:inset 0 0 0 2px #fff5d6,0 0 0 2px #a95b1b}
+.tile-owners{position:absolute;bottom:1px;left:1px;right:1px;display:flex;justify-content:center;align-items:center;gap:1px;z-index:2}
+.token{width:clamp(8px,1.18vw,14px);height:clamp(8px,1.18vw,14px);border-radius:50%;border:1px solid #fff;box-shadow:0 1px 3px #0007;display:grid;place-items:center;font-size:clamp(5px,.6vw,8px);font-weight:1000;color:#35281b}
+.token.p0{background:#f4c74f}.token.p1{background:#e75c4e;color:#fff}.token.p2{background:#45a7db;color:#fff}.token.p3{background:#7cc66b}
+.tile-houses{position:absolute;top:17%;right:1px;display:flex;gap:0;z-index:2}.house-mini{width:clamp(7px,.95vw,12px);height:clamp(8px,1vw,13px);filter:drop-shadow(0 1px 1px #48301d66)}
+.corner-word{font-size:clamp(5px,.8vw,10px);font-weight:1000;letter-spacing:.02em;line-height:1.05;margin-top:2px}
+.side-panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel{background:linear-gradient(145deg,#fff7e3,#ead8b2);border:1px solid #c69b64;border-radius:12px;padding:13px;box-shadow:var(--shadow);position:relative}
+.panel h2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#86603a;margin:0 0 10px;font-weight:950}
+.player-list{display:grid;gap:7px}.player-row{display:flex;align-items:center;gap:8px;padding:7px 8px;background:#fffdf5a8;border:1px solid #d8c49d;border-radius:8px}.player-row.active{border-color:#bc812d;background:#fff1c9;box-shadow:inset 3px 0 #d99c36}.player-dot{width:12px;height:12px;border-radius:50%;border:1px solid #fff;box-shadow:0 1px 3px #0005}.player-info{flex:1;min-width:0}.player-name{font-size:11px;font-weight:900}.player-sub{font-size:9px;color:#8a7758;margin-top:1px}.player-money{font-size:11px;font-weight:900;white-space:nowrap;color:#24674d;font-variant-numeric:tabular-nums}
+.turn-actions{display:flex;gap:7px;align-items:center}.dice-box{display:flex;gap:6px;align-items:center}.die{width:34px;height:34px;display:grid;place-items:center;background:#fffdf4;border:1px solid #bda579;border-radius:7px;box-shadow:0 3px 0 #bda579;font-size:23px;color:#3d3021;line-height:1}.primary{background:linear-gradient(180deg,#dca94f,#bd7e2e);border:1px solid #935c22;color:#fff9e8;border-radius:8px;padding:10px 12px;font-size:10px;font-weight:950;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 3px 0 #855022;flex:1}.primary:disabled{opacity:.45;filter:grayscale(.5);cursor:not-allowed}.secondary{background:#f5ead0;color:#63472c;border:1px solid #c9ad7b;border-radius:8px;padding:9px 11px;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}.dice-caption{font-size:9px;color:#876d48;margin-top:8px;line-height:1.4}
+.recommendation{border-radius:9px;padding:10px;background:#f6edd8;border:1px solid #d9c49c}.rec-top{display:flex;justify-content:space-between;align-items:center;gap:6px}.rec-title{font-size:11px;font-weight:950}.rec-badge{font-size:8px;font-weight:1000;letter-spacing:.08em;padding:5px 7px;border-radius:20px;background:#d7ead9;color:#1d6a49;white-space:nowrap}.rec-badge.warn{background:#f6e2c2;color:#946021}.rec-badge.no{background:#f3d9d5;color:#a43d32}.rec-text{font-size:10px;color:#776247;line-height:1.45;margin-top:7px}.property-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:9px}.metric{background:#fffaf0;border:1px solid #e1cfab;border-radius:7px;padding:7px}.metric small{display:block;color:#9a805b;font-size:8px;letter-spacing:.1em;text-transform:uppercase}.metric b{display:block;color:#493825;font-size:12px;margin-top:2px}
+.log{height:126px;overflow:auto;display:flex;flex-direction:column-reverse;gap:5px}.log-item{font-size:9px;line-height:1.35;color:#766349;padding:5px 6px;border-left:2px solid #c59a5b;background:#fff9e9}.log-item strong{color:#60452a}.log-item:first-child{border-left-color:#2c7957}
+#statusLine{font-size:10px;color:#7d6847;line-height:1.45;min-height:28px}
+.footer-note{text-align:center;color:#d2e4d2;font-size:9px;letter-spacing:.09em;margin:12px auto 0;opacity:.8}
+/* Landing / zoom card */
+.modal{position:fixed;inset:0;z-index:20;background:#081b13b8;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}
+.modal-card{width:min(520px,100%);background:linear-gradient(145deg,#fff7df,#ead6ac);border:5px solid #a36c3b;outline:2px solid #f2ce89;border-radius:15px;box-shadow:0 22px 80px #0009;overflow:hidden;animation:pop .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.88) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:#28694f;color:#fff4d9}.modal-head small{font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:.8}.modal-head b{display:block;font-family:Georgia,serif;font-size:19px;margin-top:2px}.close-x{border:1px solid #ffffff66;border-radius:7px;background:#ffffff1c;color:#fff;font-size:17px;width:30px;height:30px}
+.modal-body{padding:16px}.zoom-property{display:grid;grid-template-columns:122px 1fr;gap:14px;align-items:stretch}.zoom-tile{background:#fff9e9;border:2px solid #8c704a;box-shadow:inset 0 0 0 2px #fff;min-height:145px;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:7px}.zoom-band{height:18px;width:100%;margin-bottom:9px;background:var(--band,#ddd);border:1px solid #654c2e55}.zoom-icon{font-size:34px;line-height:1.15}.zoom-name{font-family:Georgia,serif;font-weight:bold;font-size:13px;line-height:1.15;margin-top:5px}.zoom-price{font-weight:900;font-size:11px;color:#865b2e;margin-top:auto;padding-top:8px}.zoom-houses{display:flex;gap:3px;margin-top:8px;min-height:22px}.zoom-houses svg{width:23px;height:22px}
+.zoom-copy h3{font-family:Georgia,serif;font-size:20px;color:#315d43;margin:0 0 5px}.zoom-copy p{font-size:11px;line-height:1.5;color:#756044;margin:0 0 8px}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.fact{background:#fffaf0;border:1px solid #dfcba2;border-radius:7px;padding:7px}.fact small{display:block;font-size:8px;color:#9a805e;letter-spacing:.09em;text-transform:uppercase}.fact b{font-size:12px;color:#483724}
+.verdict{margin-top:12px;border-radius:8px;padding:9px 10px;background:#e0efdd;border:1px solid #b4d1ab}.verdict.warn{background:#f9edcf;border-color:#e6cc8b}.verdict.no{background:#f5dfda;border-color:#dfb0a8}.verdict strong{display:block;font-size:12px;letter-spacing:.06em}.verdict span{display:block;font-size:10px;line-height:1.4;margin-top:3px;color:#6f604c}
+.modal-actions{display:flex;gap:8px;margin-top:13px}.modal-actions button{flex:1;min-height:39px}
+.start-modal{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:#082016c9;backdrop-filter:blur(5px);padding:18px}.start-modal.hidden{display:none}.start-card{max-width:560px;width:100%;background:#f5e9c9;border:5px solid #996339;outline:2px solid #edc77c;padding:25px;text-align:center;border-radius:14px;box-shadow:0 20px 70px #0008}.start-stamp{font-size:11px;letter-spacing:.25em;color:#a86a38;font-weight:1000}.start-card h1{font-family:Georgia,serif;font-size:clamp(29px,7vw,56px);line-height:.94;margin:10px 0;color:#23654b}.start-card h1 em{font-style:normal;color:#bf513b}.start-card p{font-size:12px;line-height:1.7;color:#725e43;max-width:420px;margin:12px auto 18px}.start-rules{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:20px}.start-rules span{border:1px solid #d1b78a;background:#fff8e8;border-radius:20px;padding:6px 9px;font-size:9px;color:#725333}
+@media(max-width:1030px){.main{grid-template-columns:minmax(0,1fr) 280px;gap:10px}.board-shell{padding:9px}.panel{padding:10px}}
+@media(max-width:780px){body{padding:9px}.topbar{align-items:flex-start}.top-stats .stat-pill{min-width:0;padding:6px 8px}.stat-pill small{font-size:8px}.stat-pill b{font-size:12px}.main{grid-template-columns:1fr}.board-shell{width:min(100%,760px);margin:auto;padding:7px}.side-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.side-panel .panel:nth-child(1){grid-column:1/-1}.side-panel .panel:nth-child(4){grid-column:1/-1}.footer-note{margin-bottom:15px}}
+@media(max-width:480px){body{padding:5px}.brand-mark{width:34px;height:34px;font-size:19px}.brand{gap:7px}.brand p{font-size:7px}.brand h1{font-size:16px}.topbar{margin-bottom:8px}.top-stats{gap:4px}.stat-pill{padding:5px 6px!important}.main{gap:8px}.board-shell{padding:4px;border-width:1px;border-radius:8px}.board{gap:1px;padding:1px;border-width:2px}.tile{padding:1px}.tile-icon{margin:1px 0}.tile-name{font-size:clamp(4px,1.05vw,6px)}.tile-price{font-size:clamp(4px,.9vw,5px)}.tile-band{min-height:3px}.center-board{padding:5px}.center-title{font-size:clamp(18px,5vw,31px)}.side-panel{gap:7px}.panel{padding:8px;border-radius:8px}.panel h2{font-size:9px;margin-bottom:7px}.player-row{padding:5px}.player-name{font-size:10px}.player-money{font-size:9px}.die{width:28px;height:28px;font-size:19px}.primary{font-size:9px;padding:8px}.log{height:95px}.zoom-property{grid-template-columns:95px 1fr;gap:9px}.zoom-tile{min-height:135px}.zoom-copy h3{font-size:17px}.modal-body{padding:11px}.modal-head{padding:9px 12px}.modal-actions{gap:6px}.modal-actions button{font-size:8px;padding:8px 6px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">🏠</div><div><h1>CỜ TỶ PHÚ VIỆT NAM</h1><p>Hành trình đất Việt · Phiên bản 2D</p></div></div>
+    <div class="top-stats">
+      <div class="stat-pill"><small>Vòng chơi</small><b id="roundStat">01</b></div>
+      <div class="stat-pill"><small>Ngân hàng</small><b>100 triệu ₫</b></div>
+    </div>
+  </header>
+  <main class="main">
+    <section class="board-shell"><div class="board" id="board">
+      <div class="center-board">
+        <div class="center-kicker">Việt Nam · Bản đồ đầu tư</div>
+        <h2 class="center-title">CỜ TỶ PHÚ<br><span>ĐẤT VIỆT</span></h2>
+        <div class="center-sub">Mua đất · Xây nhà · Thu tiền thuê</div>
+        <svg class="center-art" viewBox="0 0 520 210" role="img" aria-label="Minh họa phố Việt Nam">
+          <path d="M15 174H505" stroke="#9c794c" stroke-width="3" stroke-linecap="round"/>
+          <path d="M38 174V104l46-28 48 28v70M54 105h59M66 126h17v22H66zM101 126h17v22h-17z" fill="#ead1a0" stroke="#93613d" stroke-width="3"/>
+          <path d="M27 105L84 66l58 39" fill="#bd5b43" stroke="#87442f" stroke-width="4"/>
+          <path d="M166 174V74h80v100M158 74l48-29 48 29" fill="#f0dfb8" stroke="#806141" stroke-width="3"/>
+          <path d="M185 91h18v24h-18zM212 91h18v24h-18zM185 130h18v24h-18zM212 130h18v24h-18z" fill="#83a99a" stroke="#806141" stroke-width="2"/>
+          <path d="M270 174V100l49-32 49 32v74" fill="#e5c99b" stroke="#93613d" stroke-width="3"/>
+          <path d="M257 101l62-42 62 42" fill="#c84c3e" stroke="#87442f" stroke-width="4"/>
+          <path d="M290 123h22v51h-22zM326 113h23v20h-23z" fill="#79a899" stroke="#806141" stroke-width="2"/>
+          <path d="M390 174V58h60v116M381 59h78" fill="#e7d7b6" stroke="#806141" stroke-width="3"/>
+          <path d="M402 77h15v20h-15zM425 77h15v20h-15zM402 109h15v20h-15zM425 109h15v20h-15z" fill="#86a99a" stroke="#806141" stroke-width="2"/>
+          <path d="M415 58V20M405 21h20l-10-13z" stroke="#8d6039" stroke-width="3" fill="#d4a54d"/>
+          <path d="M0 176q40-20 80 0t80 0 80 0 80 0 80 0 80 0 40 0" fill="none" stroke="#4d9574" stroke-width="4"/>
+          <circle cx="84" cy="174" r="22" fill="#6c9e62" stroke="#477346" stroke-width="3"/><circle cx="84" cy="154" r="17" fill="#80ae70" stroke="#477346" stroke-width="3"/>
+          <circle cx="365" cy="174" r="19" fill="#719d5c" stroke="#477346" stroke-width="3"/>
+        </svg>
+        <div class="center-ribbon">VÒNG QUANH NHỮNG ĐỊA DANH NỔI TIẾNG</div>
+        <div class="center-turn" id="centerTurn">Nhấn “Đổ xúc xắc” để bắt đầu hành trình của bạn.</div>
+      </div>
+    </div></section>
+    <aside class="side-panel">
+      <section class="panel"><h2>Người chơi & tài sản</h2><div class="player-list" id="playerList"></div></section>
+      <section class="panel">
+        <h2>Lượt của bạn</h2>
+        <div class="turn-actions"><div class="dice-box"><div class="die" id="die1">⚀</div><div class="die" id="die2">⚀</div></div><button class="primary" id="rollBtn" disabled>Đổ xúc xắc</button></div>
+        <div class="dice-caption" id="diceCaption">Bắt đầu ván chơi để gieo xúc xắc.</div>
+      </section>
+      <section class="panel"><h2>Đánh giá ô đất đang chọn</h2><div class="recommendation" id="recommendation"><div class="rec-top"><div class="rec-title">Chưa có ô đất</div><span class="rec-badge warn">CHỜ LƯỢT</span></div><div class="rec-text">Khi quân cờ dừng tại một địa danh, thẻ thông tin sẽ phóng lớn để bạn cân nhắc đầu tư.</div></div><div class="property-metrics" id="sideMetrics"></div><button class="secondary" id="buildBtn" style="width:100%;margin-top:9px" disabled>Xây nhà tại ô này</button></section>
+      <section class="panel"><h2>Nhật ký bàn cờ</h2><div class="log" id="log"></div><div id="statusLine" style="margin-top:8px">Mỗi người bắt đầu với 30 triệu đồng.</div></section>
+    </aside>
+  </main>
+  <div class="footer-note">MỘT BÀN CỜ · BỐN NHÀ ĐẦU TƯ · CƠ HỘI THUỘC VỀ NGƯỜI TÍNH TOÁN TỐT</div>
+</div>
+
+<div class="modal" id="tileModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card"><div class="modal-head"><div><small id="modalType">THÔNG TIN ĐỊA DANH</small><b id="modalTitle">Tên địa danh</b></div><button class="close-x" id="closeModal" aria-label="Đóng">×</button></div><div class="modal-body"><div class="zoom-property"><div class="zoom-tile" id="zoomTile"><div class="zoom-band"></div><div class="zoom-icon">🏘️</div><div class="zoom-name">ĐỊA DANH</div><div class="zoom-price"></div><div class="zoom-houses"></div></div><div class="zoom-copy"><h3 id="zoomHeadline">Cơ hội đầu tư</h3><p id="zoomDescription"></p><div class="facts" id="zoomFacts"></div></div></div><div class="verdict" id="verdict"><strong>ĐÁNH GIÁ ĐẦU TƯ</strong><span>Đang phân tích...</span></div><div class="modal-actions" id="modalActions"></div></div></div>
+</div>
+<div class="start-modal" id="startModal"><div class="start-card"><div class="start-stamp">TRÒ CHƠI BÀN CỜ · VIỆT NAM</div><h1>CỜ TỶ PHÚ<br><em>ĐẤT VIỆT</em></h1><p>Khám phá những địa danh quen thuộc từ Huế, Đà Nẵng đến Hà Nội và TP. Hồ Chí Minh. Mua đất, thu tiền thuê, hoàn thiện khu phố và trở thành nhà đầu tư giàu nhất.</p><div class="start-rules"><span>🎲 Đổ xúc xắc để di chuyển</span><span>🏡 Mua đất & xây nhà</span><span>💰 Thu tiền thuê</span><span>🗺️ Khám phá địa danh Việt Nam</span></div><button class="primary" id="startBtn" style="width:100%;padding:13px">Bắt đầu ván chơi</button></div></div>
+
+<script>
+'use strict';
+// Bàn cờ 2D chủ đề địa danh Việt Nam. Đơn vị tiền: triệu đồng (M).
+const $ = (s)=>document.querySelector(s);
+const money = (v)=>`${Number(v).toLocaleString('vi-VN',{maximumFractionDigits:1})}M ₫`;
+const groups={
+  oldtown:{name:'Phố cổ miền Trung',color:'#9c7650'},
+  hue:{name:'Di sản Cố đô',color:'#62a8c0'},
+  hanoi:{name:'Thủ đô Hà Nội',color:'#d889ae'},
+  hcm:{name:'Trung tâm Sài Gòn',color:'#db7548'},
+  modern:{name:'Thành phố hiện đại',color:'#e5c34f'},
+  central:{name:'Duyên hải miền Trung',color:'#5e9d65'},
+  heritage:{name:'Di sản & danh thắng',color:'#4d8c9a'},
+  bay:{name:'Danh thắng Việt Nam',color:'#43547d'}
+};
+const T=(type,name,icon,extra={})=>({type,name,icon,...extra});
+const tiles=[
+ T('start','Xuất phát','🚩',{desc:'Đi qua hoặc dừng đúng ô Xuất phát để nhận khoản vốn lưu động từ ngân hàng.',reward:2}),
+ T('land','Phố cổ Hội An','🏮',{group:'oldtown',price:2.2,rent:.35,houseCost:1.5,desc:'Phố đèn lồng, nhà cổ và dòng khách du lịch quanh năm. Giá vào cửa thấp, thích hợp để gom bộ đất đầu tiên.'}),
+ T('chance','Cơ hội','🎴',{desc:'Rút một thẻ cơ hội: có thể nhận thưởng hoặc phát sinh chi phí.'}),
+ T('land','Cầu Rồng Đà Nẵng','🐉',{group:'oldtown',price:2.8,rent:.45,houseCost:1.6,desc:'Biểu tượng du lịch ven sông Hàn. Giá vừa phải và có thể kết hợp với Phố cổ Hội An trong bộ màu.'}),
+ T('tax','Thuế thu nhập','🧾',{amount:1.5,desc:'Nộp thuế cho ngân hàng.'}),
+ T('station','Ga Đà Nẵng','🚉',{price:4.5,rent:1.0,desc:'Tài sản giao thông. Tiền thuê tăng theo số nhà ga bạn đang sở hữu.'}),
+ T('land','Đại Nội Huế','🏯',{group:'hue',price:3.2,rent:.55,houseCost:1.8,desc:'Quần thể di tích trung tâm Cố đô Huế, có giá trị văn hóa và du lịch nổi bật.'}),
+ T('community','Quỹ cộng đồng','🤝',{desc:'Nhận hoặc đóng góp một khoản vào quỹ chung.'}),
+ T('land','Chợ Đông Ba','🛍️',{group:'hue',price:3.5,rent:.6,houseCost:1.8,desc:'Khu chợ lâu đời, nhộn nhịp và gắn với đời sống địa phương. Một điểm mua đất có dòng khách ổn định.'}),
+ T('land','Phố cổ Gia Hội','🏘️',{group:'hue',price:3.8,rent:.65,houseCost:1.9,desc:'Khu phố mang nét kiến trúc và lịch sử của Huế. Sở hữu trọn bộ Di sản Cố đô giúp tăng sức mạnh cho thuê.'}),
+ T('jail','Thăm nhà giam','🔒',{desc:'Chỉ ghé thăm. Không bị mất lượt ở ô này.'}),
+ T('land','Hồ Gươm','🌅',{group:'hanoi',price:5.2,rent:.85,houseCost:2.4,desc:'Trái tim của Hà Nội, tập trung hoạt động văn hóa, du lịch và thương mại.'}),
+ T('utility','Nhà máy nước','💧',{price:3.8,rent:.7,desc:'Tài sản tiện ích. Tiền thuê tính theo tổng xúc xắc và số tiện ích chủ đất đang sở hữu.'}),
+ T('land','Phố cổ Hà Nội','🏮',{group:'hanoi',price:5.8,rent:.95,houseCost:2.5,desc:'Mạng lưới phố nghề và cửa hàng truyền thống. Lượng khách lớn nhưng giá mua cũng cao.'}),
+ T('chance','Cơ hội','🎴',{desc:'Rút một thẻ cơ hội: có thể nhận thưởng hoặc phát sinh chi phí.'}),
+ T('station','Ga Hà Nội','🚆',{price:5.2,rent:1.1,desc:'Đầu mối giao thông đường sắt. Sở hữu nhiều nhà ga giúp thu tiền thuê tốt hơn.'}),
+ T('land','Văn Miếu – Quốc Tử Giám','📜',{group:'hanoi',price:6.1,rent:1.05,houseCost:2.6,desc:'Di tích giáo dục lâu đời, là địa danh thu hút khách tham quan quanh năm.'}),
+ T('community','Quỹ cộng đồng','🌳',{desc:'Thẻ quỹ cộng đồng sẽ được áp dụng ngay khi mở.'}),
+ T('land','Lăng Chủ tịch Hồ Chí Minh','🏛️',{group:'hanoi',price:6.6,rent:1.15,houseCost:2.7,desc:'Địa danh lịch sử quan trọng của Thủ đô, hoàn thiện bộ Hà Nội sẽ tăng tiền thuê.'}),
+ T('land','Hồ Tây','🛶',{group:'hanoi',price:6.9,rent:1.2,houseCost:2.8,desc:'Khu vực cảnh quan, dịch vụ và lưu trú có giá trị cao tại Hà Nội.'}),
+ T('parking','Bãi đỗ xe miễn phí','🅿️',{desc:'Nghỉ chân miễn phí. Không mất tiền thuê hoặc phí dịch vụ.'}),
+ T('land','Chợ Bến Thành','🏬',{group:'hcm',price:7.2,rent:1.25,houseCost:3,desc:'Một biểu tượng thương mại của TP. Hồ Chí Minh, nằm giữa khu vực trung tâm sôi động.'}),
+ T('chance','Cơ hội','🎴',{desc:'Rút một thẻ cơ hội: có thể nhận thưởng hoặc phát sinh chi phí.'}),
+ T('land','Phố đi bộ Nguyễn Huệ','🌆',{group:'hcm',price:7.8,rent:1.4,houseCost:3.1,desc:'Không gian đi bộ trung tâm, gần nhiều công trình và hoạt động thương mại.'}),
+ T('land','Dinh Độc Lập','🏛️',{group:'hcm',price:8.2,rent:1.5,houseCost:3.2,desc:'Di tích lịch sử nổi tiếng tại trung tâm thành phố, phù hợp chiến lược sở hữu bộ Sài Gòn.'}),
+ T('station','Bến xe Miền Đông','🚌',{price:5.8,rent:1.2,desc:'Tài sản giao thông có lượng người qua lại lớn. Tiền thuê phụ thuộc số nhà ga/bến xe đang sở hữu.'}),
+ T('land','Bưu điện Thành phố','📮',{group:'modern',price:8.5,rent:1.55,houseCost:3.4,desc:'Công trình kiến trúc nổi bật gần Nhà thờ Đức Bà, nằm trong cụm tham quan trung tâm.'}),
+ T('utility','Nhà máy điện','⚡',{price:4.2,rent:.75,desc:'Tài sản tiện ích. Thu nhập thay đổi theo kết quả xúc xắc và số tiện ích được sở hữu.'}),
+ T('land','Thảo Cầm Viên','🦒',{group:'modern',price:9.0,rent:1.7,houseCost:3.5,desc:'Không gian xanh lâu đời ở trung tâm TP. Hồ Chí Minh, có lợi thế điểm đến gia đình và du lịch.'}),
+ T('land','Landmark 81','🏙️',{group:'modern',price:10.5,rent:2.0,houseCost:3.8,desc:'Biểu tượng đô thị hiện đại với mức đầu tư cao. Dòng tiền thuê tốt nhưng cần vốn lớn.'}),
+ T('gotojail','Vào nhà giam','🚔',{desc:'Bạn phải vào nhà giam và bỏ lỡ một lượt.'}),
+ T('land','Chợ Cồn Đà Nẵng','🍜',{group:'central',price:4.0,rent:.7,houseCost:2,desc:'Khu ẩm thực và mua sắm nổi tiếng của Đà Nẵng, thích hợp cho nhà đầu tư vốn vừa.'}),
+ T('land','Bãi biển Mỹ Khê','🏖️',{group:'central',price:5.0,rent:.9,houseCost:2.2,desc:'Bãi biển nổi tiếng với hệ sinh thái lưu trú, dịch vụ và du lịch ven biển.'}),
+ T('chance','Cơ hội','🎴',{desc:'Rút một thẻ cơ hội: có thể nhận thưởng hoặc phát sinh chi phí.'}),
+ T('land','Phố cổ Bao Vinh','🛶',{group:'central',price:4.6,rent:.8,houseCost:2.1,desc:'Không gian phố cổ ven sông ở Huế, mang vẻ đẹp di sản và tiềm năng du lịch trải nghiệm.'}),
+ T('station','Cảng Sài Gòn','⚓',{price:6.2,rent:1.3,desc:'Tài sản giao thông – logistics. Tiền thuê tăng theo số nhà ga/bến cảng sở hữu.'}),
+ T('community','Quỹ cộng đồng','🌱',{desc:'Thẻ quỹ cộng đồng sẽ được áp dụng ngay khi mở.'}),
+ T('land','Cố đô Huế','⛩️',{group:'heritage',price:6.8,rent:1.25,houseCost:2.9,desc:'Thương hiệu di sản nổi bật của miền Trung. Giá trị sưu tập tốt khi kết hợp cùng các ô Huế.'}),
+ T('tax','Thuế tài sản','💸',{amount:2.0,desc:'Nộp thuế tài sản cho ngân hàng.'}),
+ T('land','Vịnh Hạ Long','⛰️',{group:'bay',price:11.5,rent:2.3,houseCost:4.2,desc:'Danh thắng thiên nhiên nổi tiếng thế giới. Đây là khoản đầu tư cao cấp với tiền thuê lớn.'})
+];
+// Bố cục 40 ô theo chiều đi quanh bàn: từ góc dưới phải, ngược chiều kim đồng hồ.
+function coords(i){if(i<=10)return [10,10-i,'bottom'];if(i<=20)return [10-(i-10),0,'left'];if(i<=30)return [0,i-20,'top'];return [i-30,10,'right'];}
+const players=[
+ {id:0,name:'Bạn',icon:'🧑',color:'#f4c74f',money:30,pos:0,active:true,skip:0,properties:[]},
+ {id:1,name:'Minh Anh',icon:'👩',color:'#e75c4e',money:30,pos:0,active:true,skip:0,properties:[]},
+ {id:2,name:'Hoàng',icon:'🧔',color:'#45a7db',money:30,pos:0,active:true,skip:0,properties:[]},
+ {id:3,name:'Lan',icon:'👩‍🦰',color:'#7cc66b',money:30,pos:0,active:true,skip:0,properties:[]}
+];
+const state={started:false,busy:false,current:0,round:1,lastRoll:0,lastDice:0,lastTile:0,activeModal:null,log:[],gameOver:false};
+const board=$('#board');
+const houseSvg=(color='#c85a43')=>`<svg viewBox="0 0 40 36" aria-hidden="true"><path d="M4 16L20 3l16 13v17H4z" fill="#ead9b7" stroke="#6e5037" stroke-width="2"/><path d="M2 16L20 1l18 15-3 3L20 6 5 19z" fill="${color}" stroke="#78402e" stroke-width="1.5"/><path d="M16 22h8v11h-8z" fill="#875b38"/><path d="M7 21h6v6H7zM27 21h6v6h-6z" fill="#7ea7a0" stroke="#6e5037" stroke-width="1"/></svg>`;
+function renderBoard(){
+  board.querySelectorAll('.tile').forEach(n=>n.remove());
+  tiles.forEach((t,i)=>{
+    const [r,c,side]=coords(i),el=document.createElement('div');el.className='tile';el.dataset.index=i;el.dataset.type=t.type;el.dataset.side=side;
+    if(i===state.lastTile)el.classList.add('selected');
+    const band=t.group?groups[t.group].color:'#d7c6a0';
+    el.style.setProperty('--band',band);
+    const price=(t.price!==undefined)?`<div class="tile-price">${money(t.price)}</div>`:t.type==='tax'?`<div class="tile-price">-${money(t.amount)}</div>`:'';
+    const name=t.name;
+    el.innerHTML=`<div class="tile-inner"><div class="tile-band"></div><div class="tile-icon">${t.icon}</div><div class="tile-name">${name}</div>${price}</div>`;
+    if(t.owner!==undefined&&t.owner!==null){/* ownership drawn below */}
+    const houses=document.createElement('div');houses.className='tile-houses';
+    if(t.houses)for(let h=0;h<t.houses;h++){const box=document.createElement('div');box.className='house-mini';box.innerHTML=houseSvg('#c15a41');houses.append(box)}
+    el.append(houses);
+    const own=propertyOwner(i);if(own){el.style.boxShadow=`inset 0 0 0 2px ${players[own.id].color}`}
+    const tokens=document.createElement('div');tokens.className='tile-owners';
+    players.filter(p=>p.active&&p.pos===i).forEach(p=>{const dot=document.createElement('div');dot.className=`token p${p.id}`;dot.textContent=p.id===0?'B':String(p.id);tokens.append(dot)});
+    el.append(tokens);
+    el.style.gridRow=String(r+1);el.style.gridColumn=String(c+1);board.append(el);
+  });
+  updatePlayers();
+}
+function propertyOwner(i){return players.find(p=>p.properties.includes(i))||null}
+function updatePlayers(){
+  $('#playerList').innerHTML=players.map(p=>`<div class="player-row ${p.id===state.current?'active':''}" style="${!p.active?'opacity:.4':''}"><div class="player-dot" style="background:${p.color}"></div><div class="player-info"><div class="player-name">${p.icon} ${p.name}${p.id===0?' (Bạn)':''}</div><div class="player-sub">${p.active?`${p.properties.length} bất động sản${p.skip?' · nghỉ 1 lượt':''}`:'Đã phá sản'}</div></div><div class="player-money">${money(p.money)}</div></div>`).join('');
+  $('#roundStat').textContent=String(state.round).padStart(2,'0');
+  $('#rollBtn').disabled=!state.started||state.busy||!!state.activeModal||state.gameOver||state.current!==0||!players[0].active;
+  updateBuildButton();
+}
+function log(msg){state.log.unshift(msg);state.log=state.log.slice(0,18);$('#log').innerHTML=state.log.map(x=>`<div class="log-item">${x}</div>`).join('');}
+function updateStatus(msg){$('#statusLine').textContent=msg;}
+function ownedGroupCount(player,group){return tiles.reduce((n,t,i)=>n+(t.group===group&&player.properties.includes(i)?1:0),0)}
+function groupCount(group){return tiles.filter(t=>t.group===group).length}
+function allGroupOwned(player,group){return !!group&&ownedGroupCount(player,group)===groupCount(group)}
+function rentFor(tile,owner){
+  if(tile.type==='station'){const n=owner.properties.filter(i=>tiles[i].type==='station').length;return [0,.7,1.4,2.2,3.2][n]||.7}
+  if(tile.type==='utility'){const n=owner.properties.filter(i=>tiles[i].type==='utility').length;return (state.lastDice||7)*.12*(n===2?2:1)}
+  return tile.rent*(1+(tile.houses||0)*1.55)*(allGroupOwned(owner,tile.group)?1.5:1);
+}
+function analyze(tile,player){
+  if(!['land','station','utility'].includes(tile.type))return {level:'warn',label:'Ô chức năng',text:tile.desc||'Ô này không phải bất động sản để mua.'};
+  const price=tile.price, rent=tile.rent||.8, yieldPct=(rent/price)*100;
+  if(propertyOwner(tiles.indexOf(tile))===player)return {level:'good',label:'ĐANG SỞ HỮU',text:'Bạn đã sở hữu ô này. Có thể xây nhà nếu đã gom đủ toàn bộ nhóm màu.'};
+  if(propertyOwner(tiles.indexOf(tile)))return {level:'no',label:'ĐÃ CÓ CHỦ',text:'Ô đất thuộc về đối thủ. Khi dừng tại đây, bạn phải trả tiền thuê.'};
+  if(player.money<price)return {level:'no',label:'CHƯA ĐỦ VỐN',text:`Bạn đang có ${money(player.money)}, thấp hơn giá mua ${money(price)}. Nên giữ tiền cho lượt sau.`};
+  if(player.money-price<3)return {level:'warn',label:'CÂN NHẮC',text:'Mua được nhưng phần tiền dự phòng còn mỏng. Hãy xem các ô thuế và tiền thuê có thể phải trả.'};
+  if(yieldPct>=17)return {level:'good',label:'NÊN MUA',text:`Giá mua tương đối hợp lý, tiền thuê cơ bản tương đương ${yieldPct.toFixed(1)}% giá đất mỗi lượt. Đây là lựa chọn tốt để tích lũy.`};
+  return {level:'warn',label:'CÂN NHẮC',text:`Lợi suất thuê cơ bản khoảng ${yieldPct.toFixed(1)}% mỗi lượt. Có thể mua để hoàn thiện nhóm màu, nhưng nên cân đối vốn.`};
+}
+function updateSideTile(i){
+  const t=tiles[i],p=players[0],owner=propertyOwner(i),rec=analyze(t,p);
+  $('#recommendation').innerHTML=`<div class="rec-top"><div class="rec-title">${t.icon} ${t.name}</div><span class="rec-badge ${rec.level==='no'?'no':rec.level==='warn'?'warn':''}">${rec.label}</span></div><div class="rec-text">${rec.text}</div>`;
+  const price=t.price!==undefined?money(t.price):'—';
+  const rent=t.rent!==undefined?money(t.rent):t.type==='station'||t.type==='utility'?'Theo số lượng':'—';
+  const houses=t.houses||0;
+  $('#sideMetrics').innerHTML=`<div class="metric"><small>Giá mua</small><b>${price}</b></div><div class="metric"><small>Thuê cơ bản</small><b>${rent}</b></div><div class="metric"><small>Chủ sở hữu</small><b>${owner?players[owner.id].name:'Ngân hàng'}</b></div><div class="metric"><small>Số nhà</small><b>${houses} / 3</b></div>`;
+  updateBuildButton();
+}
+function updateBuildButton(){
+  const t=tiles[state.lastTile],p=players[0],can=state.started&&!state.busy&&state.current===0&&p.active&&t&&t.type==='land'&&p.properties.includes(state.lastTile)&&allGroupOwned(p,t.group)&&(t.houses||0)<3&&p.money>=t.houseCost;
+  $('#buildBtn').disabled=!can;$('#buildBtn').textContent=can?`Xây nhà · ${money(t.houseCost)}`:'Xây nhà tại ô này';
+}
+function modalAction(label,cls,fn){const b=document.createElement('button');b.className=cls;b.textContent=label;b.addEventListener('click',fn);$('#modalActions').append(b)}
+function openTileModal(i,p,mode='land',diceTotal=0){
+  const t=tiles[i],owner=propertyOwner(i),rec=analyze(t,p);state.activeModal={i,p:p.id,mode};
+  $('#modalType').textContent=t.group?groups[t.group].name.toUpperCase():({station:'TÀI SẢN GIAO THÔNG',utility:'TÀI SẢN TIỆN ÍCH',chance:'THẺ CƠ HỘI',community:'QUỸ CỘNG ĐỒNG',tax:'KHOẢN PHẢI NỘP',parking:'ĐIỂM DỪNG CHÂN',start:'ĐIỂM XUẤT PHÁT',jail:'NHÀ GIAM',gotojail:'NHÀ GIAM'}[t.type]||'THÔNG TIN ĐỊA DANH');
+  $('#modalTitle').textContent=t.name;$('#zoomHeadline').textContent=t.group?groups[t.group].name:'Thông tin ô trên bàn cờ';$('#zoomDescription').textContent=t.desc||'';
+  const zoom=$('#zoomTile');zoom.style.setProperty('--band',t.group?groups[t.group].color:'#d7c6a0');zoom.querySelector('.zoom-icon').textContent=t.icon;zoom.querySelector('.zoom-name').textContent=t.name.toUpperCase();zoom.querySelector('.zoom-price').textContent=t.price!==undefined?`GIÁ ${money(t.price)}`:t.amount!==undefined?`PHÍ ${money(t.amount)}`:'';
+  zoom.querySelector('.zoom-houses').innerHTML=(t.houses?Array.from({length:t.houses},()=>houseSvg()).join(''):'');
+  const rent=owner&&owner.id!==p.id?rentFor(t,owner):t.rent;
+  const facts=[];
+  if(t.price!==undefined)facts.push(['Giá mua',money(t.price)]);
+  if(t.rent!==undefined)facts.push(['Tiền thuê cơ bản',money(t.rent)]);
+  if(t.houseCost!==undefined)facts.push(['Chi phí xây nhà',money(t.houseCost)]);
+  if(owner&&owner.id!==p.id)facts.push(['Tiền thuê phải trả',money(rent)]);
+  if(t.amount!==undefined)facts.push(['Khoản phải nộp',money(t.amount)]);
+  if(t.type==='station'||t.type==='utility')facts.push(['Cách tính thuê','Theo số lượng sở hữu']);
+  if(t.group)facts.push(['Nhóm màu',groups[t.group].name]);
+  if(t.houses)facts.push(['Nhà trên đất',`${t.houses} / 3`]);
+  $('#zoomFacts').innerHTML=facts.map(([a,b])=>`<div class="fact"><small>${a}</small><b>${b}</b></div>`).join('');
+  const verdict=$('#verdict');verdict.className=`verdict ${rec.level==='good'?'':rec.level}`;verdict.querySelector('strong').textContent=rec.label==='NÊN MUA'?'KHUYẾN NGHỊ: NÊN MUA':`ĐÁNH GIÁ: ${rec.label}`;verdict.querySelector('span').textContent=rec.text;
+  $('#modalActions').innerHTML='';
+  if(mode==='buy'&&p.id===0&&!owner){
+    modalAction(`Mua đất · ${money(t.price)}`,'primary',()=>buyProperty(i,p));
+    modalAction('Bỏ qua','secondary',()=>finishHumanTurn());
+  }else if(owner&&owner.id===p.id&&p.id===0){
+    if(t.type==='land'&&allGroupOwned(p,t.group)&&(t.houses||0)<3)modalAction(`Xây nhà · ${money(t.houseCost)}`,'primary',()=>buildHouse(i));
+    modalAction('Kết thúc lượt','secondary',()=>finishHumanTurn());
+  }else if(mode==='inspect'){
+    modalAction('Đóng thẻ thông tin','primary',()=>closeModal());
+  }else if(p.id===0){
+    modalAction('Đóng & kết thúc lượt','primary',()=>finishHumanTurn());
+  }
+  $('#tileModal').classList.add('show');
+  updatePlayers();
+}
+function closeModal(){ $('#tileModal').classList.remove('show');state.activeModal=null;updatePlayers(); }
+function buyProperty(i,p){const t=tiles[i];if(propertyOwner(i)||p.money<t.price)return; p.money-=t.price;p.properties.push(i);log(`<strong>${p.name}</strong> mua ${t.name} với giá ${money(t.price)}.`);updatePlayers();renderBoard();updateSideTile(i);openTileModal(i,p,'owned');}
+function buildHouse(i){const t=tiles[i],p=players[0];if(!p.properties.includes(i)||!allGroupOwned(p,t.group)||t.houses>=3||p.money<t.houseCost)return;p.money-=t.houseCost;t.houses=(t.houses||0)+1;log(`<strong>${p.name}</strong> xây nhà thứ ${t.houses} tại ${t.name}.`);renderBoard();updateSideTile(i);openTileModal(i,p,'owned');}
+function finishHumanTurn(){closeModal();finishTurn();}
+function animateDice(){return new Promise(resolve=>{let n=0;const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];const t=setInterval(()=>{$('#die1').textContent=faces[Math.floor(Math.random()*6)];$('#die2').textContent=faces[Math.floor(Math.random()*6)];if(++n>9){clearInterval(t);const d1=1+Math.floor(Math.random()*6),d2=1+Math.floor(Math.random()*6);$('#die1').textContent=faces[d1-1];$('#die2').textContent=faces[d2-1];resolve([d1,d2])}},65)});}
+async function movePlayer(p,steps){for(let s=0;s<steps;s++){const next=(p.pos+1)%40;if(p.pos===39&&s<steps-1){p.money+=2;log(`<strong>${p.name}</strong> đi qua Xuất phát và nhận ${money(2)}.`)}p.pos=next;renderBoard();await new Promise(r=>setTimeout(r,115));}state.lastTile=p.pos;renderBoard();updateSideTile(p.pos);}
+function pay(p,amount,receiver=null,reason=''){amount=Math.max(0,amount);const paid=Math.min(p.money,amount);p.money-=paid;if(receiver)receiver.money+=paid;if(p.money<0.01&&amount>paid){p.active=false;log(`<strong>${p.name}</strong> mất khả năng thanh toán và phá sản.`)}else log(`<strong>${p.name}</strong> ${reason||'thanh toán'} ${money(paid)}${receiver?` cho ${receiver.name}`:' cho ngân hàng'}.`);updatePlayers();}
+function randomCard(kind){const cards=kind==='chance'?[{text:'Bạn được thưởng từ một dự án cộng đồng',delta:2.5},{text:'Nhận cổ tức đầu tư',delta:1.5},{text:'Sửa chữa phương tiện đi lại',delta:-1.2},{text:'Đóng phí tham quan và dịch vụ',delta:-1.5},{text:'Trúng thưởng chương trình địa phương',delta:3}]:[{text:'Nhận quà từ quỹ cộng đồng',delta:1.5},{text:'Ủng hộ hoạt động xanh',delta:-1},{text:'Được hoàn phí dịch vụ',delta:1},{text:'Đóng góp học bổng',delta:-1.5},{text:'Nhận hỗ trợ khởi nghiệp',delta:2}] ;return cards[Math.floor(Math.random()*cards.length)];}
+async function resolveLanding(p,rolledTotal=7){
+  const i=p.pos,t=tiles[i],owner=propertyOwner(i);state.lastTile=i;renderBoard();updateSideTile(i);
+  if(t.type==='start'){p.money+=2;log(`<strong>${p.name}</strong> dừng tại Xuất phát, nhận ${money(2)}.`);updatePlayers();if(p.id===0)openTileModal(i,p,'special');return}
+  if(t.type==='land'||t.type==='station'||t.type==='utility'){
+    if(!owner){
+      if(p.id===0){openTileModal(i,p,'buy',rolledTotal);return}
+      const buyChance=t.type==='land'?.72:.62;
+      if(p.money>t.price+3&&Math.random()<buyChance){p.money-=t.price;p.properties.push(i);log(`<strong>${p.name}</strong> mua ${t.name} (${money(t.price)}).`)}else log(`<strong>${p.name}</strong> bỏ qua ${t.name}.`);
+      updatePlayers();renderBoard();return;
+    }
+    if(owner.id!==p.id){const fee=rentFor(t,owner);pay(p,fee,owner,`trả tiền thuê tại ${t.name}`);log(`<strong>${owner.name}</strong> thu tiền thuê từ ${p.name}.`)}else log(`<strong>${p.name}</strong> ghé thăm tài sản của mình tại ${t.name}.`);
+    updatePlayers();renderBoard();if(p.id===0)openTileModal(i,p,'owned');return;
+  }
+  if(t.type==='tax'){pay(p,t.amount,null,`nộp ${t.name}`);if(p.id===0)openTileModal(i,p,'special');return}
+  if(t.type==='chance'||t.type==='community'){
+    const card=randomCard(t.type);if(card.delta>=0){p.money+=card.delta;log(`<strong>${p.name}</strong>: ${card.text} (+${money(card.delta)}).`)}else pay(p,-card.delta,null,card.text);updatePlayers();if(p.id===0){t.desc=`${card.text}. ${card.delta>=0?'Bạn nhận':'Bạn trả'} ${money(Math.abs(card.delta))}.`;openTileModal(i,p,'special')}return;
+  }
+  if(t.type==='parking'){p.money+=.5;log(`<strong>${p.name}</strong> nghỉ tại bãi đỗ xe, nhận ${money(.5)} tiền thưởng.`);updatePlayers();if(p.id===0)openTileModal(i,p,'special');return}
+  if(t.type==='gotojail'){p.pos=10;p.skip=1;renderBoard();log(`<strong>${p.name}</strong> bị đưa vào nhà giam, bỏ lỡ một lượt.`);if(p.id===0)openTileModal(i,p,'special');return}
+  if(p.id===0)openTileModal(i,p,'special');
+}
+async function playTurn(){
+  if(state.busy||!state.started||state.gameOver)return;
+  const p=players[state.current];if(!p||!p.active){finishTurn();return}
+  state.busy=true;updatePlayers();
+  if(p.skip>0){p.skip--;log(`<strong>${p.name}</strong> bị mất lượt trong nhà giam.`);await new Promise(r=>setTimeout(r,550));state.busy=false;finishTurn();return}
+  if(p.id===0)$('#diceCaption').textContent='Đang gieo xúc xắc…';
+  const [d1,d2]=await animateDice(),total=d1+d2;state.lastDice=total;log(`<strong>${p.name}</strong> gieo được ${d1} + ${d2} = ${total}.`);
+  if(p.id===0)$('#diceCaption').textContent=`Bạn gieo được ${total} điểm. Quân cờ đang di chuyển…`;
+  await movePlayer(p,total);if(p.id===0)$('#centerTurn').textContent=`Bạn vừa đến: ${tiles[p.pos].name}. Hãy xem thẻ thông tin để quyết định.`;
+  await resolveLanding(p,total);
+  if(p.id!==0){await new Promise(r=>setTimeout(r,500));state.busy=false;finishTurn()}else{state.busy=false;updatePlayers();}
+}
+function finishTurn(){
+  if(state.gameOver)return;
+  if(players.filter(p=>p.active).length<=1){state.gameOver=true;const winner=players.find(p=>p.active);updateStatus(winner?`${winner.name} là người chiến thắng!`:'Ván chơi kết thúc.');$('#centerTurn').textContent=winner?`${winner.name} chiến thắng!`:'Ván chơi kết thúc.';$('#rollBtn').disabled=true;return}
+  let next=(state.current+1)%players.length;
+  while(!players[next].active)next=(next+1)%players.length;
+  if(next===0)state.round++;
+  state.current=next;updatePlayers();$('#centerTurn').textContent=`Đến lượt ${players[next].name}.`;
+  if(next===0){state.lastTile=players[0].pos;renderBoard();updateSideTile(state.lastTile);$('#diceCaption').textContent='Tới lượt bạn. Hãy đổ xúc xắc.';$('#rollBtn').disabled=false;updateStatus('Hãy cân nhắc dòng tiền trước khi mua thêm bất động sản.')}else{setTimeout(()=>playTurn(),550)}
+}
+$('#rollBtn').addEventListener('click',playTurn);
+$('#startBtn').addEventListener('click',()=>{state.started=true;$('#startModal').classList.add('hidden');$('#rollBtn').disabled=false;log('Ván chơi bắt đầu. Chúc bạn đầu tư thành công!');updateStatus('Đến lượt bạn. Đổ xúc xắc để di chuyển.');$('#diceCaption').textContent='Nhấn “Đổ xúc xắc” để di chuyển quân cờ.';updatePlayers()});
+$('#closeModal').addEventListener('click',()=>{if(state.activeModal&&state.activeModal.p===0&&state.activeModal.mode!=='inspect')finishHumanTurn();else closeModal()});
+$('#tileModal').addEventListener('click',e=>{if(e.target.id==='tileModal'){if(state.activeModal&&state.activeModal.p===0&&state.activeModal.mode!=='inspect')finishHumanTurn();else closeModal()}});
+$('#buildBtn').addEventListener('click',()=>buildHouse(state.lastTile));
+// Board selection allows inspecting any location without changing the current turn.
+board.addEventListener('click',e=>{const el=e.target.closest('.tile');if(!el||state.busy)return;const i=Number(el.dataset.index);state.lastTile=i;renderBoard();updateSideTile(i);if(!state.started)return;const t=tiles[i],p=players[0];openTileModal(i,p,'inspect')});
+function init(){
+  tiles.forEach(t=>{if(t.type==='land'||t.type==='station'||t.type==='utility')t.houses=0});
+  renderBoard();updateSideTile(0);
+  $('#log').innerHTML='<div class="log-item">Bàn cờ đã sẵn sàng. Hãy bắt đầu hành trình.</div>';
+  updatePlayers();
+}
+init();
+</script>
+</body>
+</html>
